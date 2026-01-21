@@ -9,4 +9,5 @@ dependencies = [
     "langchain-community>=0.3.31",
     "langgraph>=0.6.11",
     "openai-whisper>=20250625",
+    "streamlit>=1.30.0",
 ]
