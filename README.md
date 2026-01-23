@@ -3,20 +3,25 @@
 ## 概要
 音声ファイル（例: mp3）をWhisperで文字起こしし、LLM（Ollama/llama3.2:3b）で日本語要約するパイプラインです。
 
-- 主要ロジックは `main.py` に集約
+- 2つの実行方法：CLIモード（`main.py`）と Web UI（`app.py` / Streamlit）
 - 2ノード構成（文字起こし・要約）を `StateGraph` で管理
 - 音声ファイルは `data/` ディレクトリに配置
 
 ## 使い方
-1. 依存パッケージをインストール
-   ```sh
-   uv sync
-   ```
-2. パイプライン実行
-   ```sh
-   python main.py
-   # → 音声ファイルパスを入力（例: data/sample.mp3）
-   ```
+
+### CLIモード（`main.py`）
+```sh
+uv sync
+python main.py
+# → 音声ファイルパスを入力（例: data/sample.mp3）
+```
+
+### Web UI（`app.py`）
+```sh
+uv sync
+streamlit run app.py
+# → ブラウザで http://localhost:8501 にアクセス
+```
 
 ## 依存・要件
 - Python 3.9+
@@ -35,9 +40,11 @@
 - テスト・ビルドスクリプトは未実装（必要に応じて拡張）
 
 ## 主要ファイル
-- `main.py` : パイプライン本体・ノード定義
+- `main.py` : CLIパイプライン本体・ノード定義
+- `app.py` : Streamlit Web UI・ノード定義（UIコンポーネント付き）
 - `pyproject.toml` : 依存管理
 - `data/` : 音声ファイル配置用
+- `.github/copilot-instructions.md` : Copilot用開発ガイドライン
 
 ---
 
